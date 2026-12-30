@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tính pace và thời gian chạy cho người mới</title>
+<meta name="description" content="Tính pace trung bình từ quãng đường và thời gian, hoặc thời gian dự kiến cho 1–10km từ pace mục tiêu, kèm bảng tra nhanh và cách hiểu pace cho người mới.">
+<link rel="canonical" href="https://daylit.click/cong-cu/tinh-pace-va-thoi-gian-chay/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1934454305970765" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+<p class="site-name"><a href="/">Chạy bộ <span class="tag">cho người mới bắt đầu</span></a></p>
+<nav aria-label="Điều hướng chính"><ul>
+<li><a href="/">Trang chủ</a></li>
+<li><a href="/bat-dau-chay/">Bắt đầu chạy</a></li>
+<li><a href="/ky-thuat-luyen-tap/">Kỹ thuật luyện tập</a></li>
+<li><a href="/trang-bi-giay-chay/">Trang bị &amp; giày chạy</a></li>
+<li><a href="/suc-khoe-hoi-phuc/">Sức khỏe &amp; hồi phục</a></li>
+<li><a href="/cong-cu/">Công cụ</a></li>
+<li><a href="/gioi-thieu/">Giới thiệu</a></li>
+<li><a href="/lien-he/">Liên hệ</a></li>
+</ul></nav>
+</header>
+<main>
+<p class="breadcrumb"><a href="/">Trang chủ</a> › <a href="/cong-cu/">Công cụ</a> › Tính pace</p>
+<h1>Tính pace và thời gian chạy</h1>
+<p>Tác giả: <a href="/tac-gia/">Nguyễn Trung Đức</a></p>
+<p><em>Cập nhật: 30/12/2026</em></p>
+<p>Pace là thời gian bạn cần để chạy hết một kilômét, ví dụ 7 phút 00 giây mỗi km. Người mới hay gặp pace trên đồng hồ hoặc ứng dụng mà không biết con số đó nhanh hay chậm, và cũng khó nhẩm xem giữ pace ấy thì 5km mất bao lâu. Công cụ này tính cả hai chiều: từ quãng đường và thời gian ra pace, và từ pace mục tiêu ra thời gian dự kiến.</p>
+<figure><img src="/assets/so-do-nhip-tim-va-gps.svg" alt="Sơ đồ các chỉ số đồng hồ chạy bộ thường hiển thị: quãng đường, pace, nhịp tim và tín hiệu GPS"><figcaption>Đồng hồ và ứng dụng thường hiện pace tức thời, con số nhảy liên tục; pace trung bình cả buổi mới là số nên ghi lại.</figcaption></figure>
+<h2>Cách 1: từ buổi vừa chạy ra pace</h2>
+<p>Nhập quãng đường và tổng thời gian của buổi chạy, kể cả phần đi bộ xen kẽ nếu bạn tính cả buổi. Ví dụ chạy xen kẽ đi bộ được 3km trong 24 phút thì pace trung bình là 8 phút 00 giây mỗi km, tương đương 7,5 km/giờ — con số này gồm cả lúc đi bộ nên chậm hơn pace của riêng đoạn chạy, và đó là cách ghi trung thực nhất cho người mới.</p>
+<div class="tool-box">
+<label>Quãng đường (km) <input id="pace-dist" type="number" inputmode="decimal" min="0.1" step="0.01" value="5"></label>
+<label>Giờ <input id="pace-h" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+<label>Phút <input id="pace-m" type="number" inputmode="numeric" min="0" max="59" step="1" value="35"></label>
+<label>Giây <input id="pace-s" type="number" inputmode="numeric" min="0" max="59" step="1" value="0"></label>
+<button type="button" id="pace-btn">Tính pace</button>
+<div id="pace-out" aria-live="polite"></div>
+</div>
+<h2>Cách 2: từ pace mục tiêu ra thời gian dự kiến</h2>
+<p>Khi đã quen một mức pace dễ chịu, bạn có thể ước lượng thời gian cho cự ly sắp chạy. Nhập pace mục tiêu theo phút và giây mỗi km; bảng kết quả cho thời gian dự kiến ở 1km, 3km, 5km và 10km nếu giữ đều pace đó. Trời nóng, đường dốc hoặc thiếu ngủ đều làm thời gian thật dài hơn bảng này, nên hãy coi đây là mốc tham khảo chứ không phải cam kết phải đạt.</p>
+<div class="tool-box">
+<label>Pace mục tiêu — phút/km <input id="goal-m" type="number" inputmode="numeric" min="2" max="20" step="1" value="7"></label>
+<label>Giây <input id="goal-s" type="number" inputmode="numeric" min="0" max="59" step="1" value="30"></label>
+<button type="button" id="goal-btn">Tính thời gian dự kiến</button>
+<div id="goal-out" aria-live="polite"></div>
+</div>
+<h2>Bảng pace tra nhanh cho 5km và 10km</h2>
+<p>Bảng dưới đây tính sẵn cho các mức pace người mới thường gặp. Pace 8–9 phút mỗi km là vùng rất phổ biến trong những tuần đầu chạy xen kẽ đi bộ; xuống dưới 7 phút mỗi km thường là khi đã chạy liên tục được cả buổi.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Pace (phút/km)</th><th>Tốc độ (km/giờ)</th><th>Thời gian 5km</th><th>Thời gian 10km</th></tr></thead>
+<tbody>
+<tr><td>6:00</td><td>10,00</td><td>30:00</td><td>1:00:00</td></tr>
+<tr><td>6:30</td><td>9,23</td><td>32:30</td><td>1:05:00</td></tr>
+<tr><td>7:00</td><td>8,57</td><td>35:00</td><td>1:10:00</td></tr>
+<tr><td>7:30</td><td>8,00</td><td>37:30</td><td>1:15:00</td></tr>
+<tr><td>8:00</td><td>7,50</td><td>40:00</td><td>1:20:00</td></tr>
+<tr><td>8:30</td><td>7,06</td><td>42:30</td><td>1:25:00</td></tr>
+<tr><td>9:00</td><td>6,67</td><td>45:00</td><td>1:30:00</td></tr>
+</tbody></table></div>
+<h2>Pace bao nhiêu là vừa cho người mới?</h2>
+<p>Không có một con số pace đúng cho mọi người, vì cùng một pace có thể nhẹ với người này và quá sức với người khác. Mốc kiểm tra đơn giản và đáng tin hơn đồng hồ là bài kiểm tra nói chuyện: chạy ở mức vẫn nói được thành câu ngắn mà không hụt hơi. Nếu phải thở gấp tới mức chỉ thốt được từng từ, pace đó đang nhanh hơn mức nên giữ trong những tuần đầu, dù đồng hồ hiện số đẹp tới đâu. Chương trình <a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/">Couch to 5K của NHS</a> cũng xây trên nguyên tắc tăng thời gian chạy dần thay vì chạy nhanh dần, và lịch 8 tuần trên website này đi theo hướng đó.</p>
+<h2>Câu hỏi thường gặp</h2>
+<h3>Pace trung bình và pace tức thời khác nhau thế nào?</h3>
+<p>Pace tức thời là tốc độ ngay tại giây đó, nhảy lên xuống theo từng bước và độ trễ GPS. Pace trung bình lấy tổng thời gian chia cho tổng quãng đường của cả buổi, ổn định và so sánh được giữa các buổi. Khi ghi nhật ký, ghi pace trung bình kèm quãng đường và cảm giác hôm đó.</p>
+<h3>Đi bộ xen kẽ thì tính pace ra sao?</h3>
+<p>Cứ tính cả buổi, gồm cả đoạn đi bộ, vì đó là nhịp thật của buổi tập. Tách riêng đoạn chạy chỉ hợp khi bạn đã chạy liên tục; ở giai đoạn xen kẽ, pace cả buổi giảm dần qua các tuần chính là dấu hiệu tiến bộ rõ nhất.</p>
+<h3>GPS trên điện thoại lệch bao nhiêu là bình thường?</h3>
+<p>Chạy dưới tán cây rậm, giữa nhà cao tầng hoặc vòng quanh sân nhỏ đều làm quãng đường đo được lệch vài phần trăm, kéo theo pace lệch theo. Muốn so sánh công bằng, hãy chạy cùng một tuyến và so pace trung bình của tuyến đó qua các tuần, thay vì so hai tuyến khác nhau. Bài <a href="/trang-bi-giay-chay/dong-ho-va-ung-dung-do-chay/">Đồng hồ và ứng dụng đo chạy bộ: chọn gì khi mới bắt đầu</a> giải thích kỹ hơn về GPS, nhịp tim và quyền riêng tư vị trí.</p>
+<h2>Nguồn tham khảo</h2>
+<ul>
+<li><a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/">NHS — Get running with Couch to 5K</a>: chương trình chạy cho người mới theo nguyên tắc tăng dần thời gian chạy.</li>
+<li><a href="https://www.cdc.gov/physical-activity-basics/adding-adults/what-counts.html">CDC — What counts as physical activity for adults</a>: cách phân mức vận động vừa và mạnh theo khả năng nói chuyện khi tập.</li>
+</ul>
+<p>Đọc thêm: <a href="/cong-cu/lich-chay-8-tuan-theo-ngay-bat-dau/">Lịch chạy 8 tuần theo ngày bắt đầu</a> · <a href="/bat-dau-chay/dat-muc-tieu-5km-dau-tien/">Cách đặt mục tiêu 5km đầu tiên mà không vội vàng</a></p>
+<script>
+function fmtTime(sec){sec=Math.round(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ function p(n){return (n<10?"0":"")+n;}
+ return h>0?h+":"+p(m)+":"+p(s):m+":"+p(s);}
+function calcPace(dist,totalSec){return totalSec/dist;}
+function calcGoal(paceSec,dist){return paceSec*dist;}
+document.getElementById("pace-btn").addEventListener("click",function(){
+ var d=parseFloat(document.getElementById("pace-dist").value);
+ var h=parseInt(document.getElementById("pace-h").value||"0",10);
+ var m=parseInt(document.getElementById("pace-m").value||"0",10);
+ var s=parseInt(document.getElementById("pace-s").value||"0",10);
+ var out=document.getElementById("pace-out");
+ var total=h*3600+m*60+s;
+ if(!(d>0)||!(total>0)||m>59||s>59){out.innerHTML="<p>Hãy nhập quãng đường lớn hơn 0 và thời gian hợp lệ (phút, giây từ 0 tới 59).</p>";return;}
+ var pace=calcPace(d,total), speed=d/(total/3600);
+ var rows="",full=Math.floor(d);
+ for(var km=1;km<=full;km++){rows+="<tr><td>"+km+" km</td><td>"+fmtTime(pace*km)+"</td></tr>";}
+ if(d>full){rows+="<tr><td>"+d+" km (về đích)</td><td>"+fmtTime(total)+"</td></tr>";}
+ out.innerHTML="<p><strong>Pace trung bình: "+fmtTime(pace)+" mỗi km</strong> · Tốc độ: "+speed.toFixed(2).replace(".",",")+" km/giờ</p>"
+  +"<div class='table-wrap'><table><thead><tr><th>Mốc</th><th>Thời gian tích lũy nếu giữ đều pace</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+});
+document.getElementById("goal-btn").addEventListener("click",function(){
+ var m=parseInt(document.getElementById("goal-m").value||"0",10);
+ var s=parseInt(document.getElementById("goal-s").value||"0",10);
+ var out=document.getElementById("goal-out");
+ var pace=m*60+s;
+ if(!(pace>=120)||s>59){out.innerHTML="<p>Hãy nhập pace mục tiêu từ 2 phút mỗi km trở lên, phần giây từ 0 tới 59.</p>";return;}
+ var dists=[1,3,5,10],rows="";
+ dists.forEach(function(d){rows+="<tr><td>"+d+" km</td><td>"+fmtTime(calcGoal(pace,d))+"</td></tr>";});
+ out.innerHTML="<p>Giữ đều pace <strong>"+fmtTime(pace)+" mỗi km</strong> ("+(3600/pace).toFixed(2).replace(".",",")+" km/giờ) thì thời gian dự kiến:</p>"
+  +"<div class='table-wrap'><table><thead><tr><th>Cự ly</th><th>Thời gian dự kiến</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+});
+</script>
+</main>
+<footer>
+<p><a href="/cong-cu/">Công cụ</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/tac-gia/">Tác giả</a></p>
+<p>© 2026 Chạy bộ cho người mới bắt đầu.</p>
+</footer>
+</body>
+</html>

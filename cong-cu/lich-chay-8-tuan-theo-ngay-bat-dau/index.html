@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch chạy 8 tuần theo ngày bắt đầu: xếp đủ 24 buổi</title>
+<meta name="description" content="Chọn ngày bắt đầu và ba ngày tập trong tuần để nhận bảng 24 buổi lịch chạy 8 tuần có ngày tháng cụ thể, kèm cách xếp lại khi lỡ buổi hoặc lỡ tuần.">
+<link rel="canonical" href="https://daylit.click/cong-cu/lich-chay-8-tuan-theo-ngay-bat-dau/">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1934454305970765" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-header">
+<p class="site-name"><a href="/">Chạy bộ <span class="tag">cho người mới bắt đầu</span></a></p>
+<nav aria-label="Điều hướng chính"><ul>
+<li><a href="/">Trang chủ</a></li>
+<li><a href="/bat-dau-chay/">Bắt đầu chạy</a></li>
+<li><a href="/ky-thuat-luyen-tap/">Kỹ thuật luyện tập</a></li>
+<li><a href="/trang-bi-giay-chay/">Trang bị &amp; giày chạy</a></li>
+<li><a href="/suc-khoe-hoi-phuc/">Sức khỏe &amp; hồi phục</a></li>
+<li><a href="/cong-cu/">Công cụ</a></li>
+<li><a href="/gioi-thieu/">Giới thiệu</a></li>
+<li><a href="/lien-he/">Liên hệ</a></li>
+</ul></nav>
+</header>
+<main>
+<p class="breadcrumb"><a href="/">Trang chủ</a> › <a href="/cong-cu/">Công cụ</a> › Lịch 8 tuần</p>
+<h1>Lịch chạy 8 tuần theo ngày bắt đầu của bạn</h1>
+<p>Tác giả: <a href="/tac-gia/">Nguyễn Trung Đức</a></p>
+<p><em>Cập nhật: 30/12/2026</em></p>
+<p>Lịch chạy 8 tuần chỉ thật sự bắt đầu khi nó có ngày tháng cụ thể. Công cụ này lấy ngày bạn chọn và ba ngày tập trong tuần, rồi xếp đủ 24 buổi kèm nội dung từng tuần theo đúng tiến trình của bài <a href="/bat-dau-chay/lich-chay-8-tuan-tu-di-bo-toi-5km/">Lịch chạy 8 tuần: từ đi bộ tới 5km liên tục</a>. In bảng kết quả ra hoặc chụp màn hình lưu vào điện thoại, mỗi buổi xong thì đánh dấu một ô — chuỗi dấu tích đó giữ động lực tốt hơn bất kỳ lời hứa nào.</p>
+<figure><img src="/assets/so-do-lich-8-tuan.svg" alt="Sơ đồ tiến trình lịch chạy 8 tuần: thời gian chạy liên tục tăng dần từ 2 phút tới 21 phút"><figcaption>Tiến trình 8 tuần: đoạn chạy dài dần, số buổi mỗi tuần giữ nguyên ở mức ba buổi.</figcaption></figure>
+<h2>Tạo lịch của bạn</h2>
+<p>Chọn ngày bắt đầu là ngày bạn thật sự ra khỏi nhà được, không nhất thiết là thứ Hai. Ba ngày tập nên cách nhau ít nhất một ngày nghỉ, ví dụ thứ Hai – thứ Tư – thứ Sáu, hoặc thứ Ba – thứ Năm – thứ Bảy nếu cuối tuần bạn rảnh hơn. Buổi đầu tiên sẽ rơi vào ngày tập đầu tiên kể từ ngày bắt đầu bạn chọn.</p>
+<div class="tool-box">
+<label>Ngày bắt đầu <input id="lich-start" type="date"></label>
+<label>Ba ngày tập trong tuần
+<select id="lich-pattern">
+<option value="1,3,5">Thứ Hai – Thứ Tư – Thứ Sáu</option>
+<option value="2,4,6">Thứ Ba – Thứ Năm – Thứ Bảy</option>
+<option value="1,3,6">Thứ Hai – Thứ Tư – Thứ Bảy</option>
+<option value="2,4,0">Thứ Ba – Thứ Năm – Chủ nhật</option>
+<option value="3,5,0">Thứ Tư – Thứ Sáu – Chủ nhật</option>
+</select></label>
+<button type="button" id="lich-btn">Tạo lịch 24 buổi</button>
+<button type="button" id="lich-print">In bảng lịch</button>
+<div id="lich-out" aria-live="polite"></div>
+</div>
+<h2>Ví dụ: bắt đầu thứ Hai 04/01/2027, tập Hai – Tư – Sáu</h2>
+<p>Với ngày bắt đầu và mẫu ngày như trên, tuần 1 rơi vào các ngày 04, 06 và 08/01/2027; tuần 8 kết thúc vào thứ Sáu 26/02/2027. Nội dung mỗi tuần trong bảng ví dụ dưới đây cũng là nội dung công cụ sẽ xếp cho lịch của bạn.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tuần</th><th>Ba buổi trong ví dụ</th><th>Nội dung một buổi</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>04, 06, 08/01/2027</td><td>Đi bộ nhanh 5 phút; lặp lại 5 lần: chạy 2 phút, đi bộ 2 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>2</td><td>11, 13, 15/01/2027</td><td>Đi bộ nhanh 5 phút; lặp lại 5 lần: chạy 2 phút 30 giây, đi bộ 2 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>3</td><td>18, 20, 22/01/2027</td><td>Đi bộ nhanh 5 phút; lặp lại 3 lần: chạy 4 phút, đi bộ 2 phút 30 giây; chạy thêm 2 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>4</td><td>25, 27, 29/01/2027</td><td>Đi bộ nhanh 5 phút; lặp lại 3 lần: chạy 6 phút, đi bộ 2 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>5</td><td>01, 03, 05/02/2027</td><td>Đi bộ nhanh 5 phút; lặp lại 3 lần: chạy 7 phút, đi bộ 2 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>6</td><td>08, 10, 12/02/2027</td><td>Đi bộ nhanh 5 phút; lặp lại 2 lần: chạy 9 phút, đi bộ 2 phút; chạy thêm 6 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>7</td><td>15, 17, 19/02/2027</td><td>Đi bộ nhanh 5 phút; chạy 15 phút, đi bộ 3 phút, chạy 9 phút; đi bộ chậm 5 phút</td></tr>
+<tr><td>8</td><td>22, 24, 26/02/2027</td><td>Đi bộ nhanh 5 phút; chạy liên tục 21 phút; đi bộ chậm 5 phút</td></tr>
+</tbody></table></div>
+<h2>Lỡ buổi, lỡ tuần thì xếp lại thế nào</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tình huống</th><th>Cách xếp lại</th><th>Điều nên tránh</th></tr></thead>
+<tbody>
+<tr><td>Lỡ một buổi vì bận</td><td>Dời buổi đó sang ngày nghỉ gần nhất, các buổi sau giữ nguyên</td><td>Chạy hai buổi nặng vào hai ngày liên tiếp để “bù”</td></tr>
+<tr><td>Ốm hoặc mệt cả tuần</td><td>Lặp lại tuần vừa bỏ, lịch lùi một tuần</td><td>Nhảy thẳng lên tuần kế tiếp cho kịp ngày đã in</td></tr>
+<tr><td>Tuần nào thấy quá sức</td><td>Ở lại tuần đó thêm một tuần nữa rồi mới tăng</td><td>Cố chạy nhanh hơn để rút ngắn buổi tập</td></tr>
+<tr><td>Đau nhói hoặc đau tăng dần</td><td>Dừng lịch, nghỉ và đi khám nếu đau không giảm</td><td>Uống thuốc giảm đau rồi chạy tiếp cho đủ buổi</td></tr>
+</tbody></table></div>
+<h2>Câu hỏi thường gặp</h2>
+<h3>Ngày nghỉ có được đi bộ hoặc tập bổ trợ không?</h3>
+<p>Đi bộ nhẹ, giãn cơ và các bài bổ trợ ngắn đều hợp với ngày nghỉ, miễn là hôm sau chân vẫn tươi cho buổi chạy. Bài <a href="/suc-khoe-hoi-phuc/tap-bo-tro-cho-nguoi-chay-bo/">Tập bổ trợ cho người chạy bộ: các bài tập đơn giản tại nhà</a> gợi ý cách xếp hai buổi bổ trợ ngắn vào tuần chạy ba buổi.</p>
+<h3>Chạy sáng hay chiều thì lịch dễ giữ hơn?</h3>
+<p>Giờ nào bạn giữ được đều đặn thì giờ đó tốt hơn. Sáng sớm mát và ít xe nhưng cần ngủ sớm; chiều mát dễ sắp xếp sau giờ làm nhưng hay bị việc đột xuất chen vào. Bài <a href="/bat-dau-chay/chon-duong-chay-va-gio-chay/">Chọn đường chạy và giờ chạy phù hợp ở Việt Nam</a> so sánh kỹ hai khung giờ này cùng cách chọn đường chạy an toàn.</p>
+<h3>Hết 8 tuần rồi làm gì tiếp?</h3>
+<p>Giữ nhịp ba buổi mỗi tuần với buổi chạy liên tục 21–30 phút thêm vài tuần cho chắc chân, sau đó mới tính chuyện kéo dài một buổi cuối tuần hoặc đặt mục tiêu 5km có bấm giờ. Dùng <a href="/cong-cu/tinh-pace-va-thoi-gian-chay/">công cụ tính pace</a> để biết mức pace dễ chịu hiện tại trước khi đặt mục tiêu thời gian.</p>
+<h2>Nguồn tham khảo</h2>
+<ul>
+<li><a href="https://www.nhs.uk/better-health/get-active/get-running-with-couch-to-5k/couch-to-5k-running-plan/">NHS — Couch to 5K running plan</a>: kế hoạch chạy xen kẽ đi bộ tăng dần cho người mới, nền của tiến trình 8 tuần tại đây.</li>
+<li><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity">WHO — Physical activity</a>: khuyến nghị vận động thể lực cho người trưởng thành.</li>
+</ul>
+<script>
+var WEEKS=[
+"Đi bộ nhanh 5 phút; lặp lại 5 lần: chạy 2 phút, đi bộ 2 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; lặp lại 5 lần: chạy 2 phút 30 giây, đi bộ 2 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; lặp lại 3 lần: chạy 4 phút, đi bộ 2 phút 30 giây; chạy thêm 2 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; lặp lại 3 lần: chạy 6 phút, đi bộ 2 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; lặp lại 3 lần: chạy 7 phút, đi bộ 2 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; lặp lại 2 lần: chạy 9 phút, đi bộ 2 phút; chạy thêm 6 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; chạy 15 phút, đi bộ 3 phút, chạy 9 phút; đi bộ chậm 5 phút",
+"Đi bộ nhanh 5 phút; chạy liên tục 21 phút; đi bộ chậm 5 phút"];
+var DAYS=["Chủ nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+function buildSchedule(startISO,pattern){
+ var parts=startISO.split("-");
+ var d=new Date(Date.UTC(+parts[0],+parts[1]-1,+parts[2]));
+ var sessions=[];
+ while(sessions.length<24){
+  if(pattern.indexOf(d.getUTCDay())!==-1){
+   sessions.push({date:new Date(d.getTime()),week:Math.floor(sessions.length/3)+1});
+  }
+  d.setUTCDate(d.getUTCDate()+1);
+ }
+ return sessions;
+}
+function fmtDate(d){
+ function p(n){return (n<10?"0":"")+n;}
+ return DAYS[d.getUTCDay()]+", "+p(d.getUTCDate())+"/"+p(d.getUTCMonth()+1)+"/"+d.getUTCFullYear();
+}
+document.getElementById("lich-btn").addEventListener("click",function(){
+ var start=document.getElementById("lich-start").value;
+ var pattern=document.getElementById("lich-pattern").value.split(",").map(Number);
+ var out=document.getElementById("lich-out");
+ if(!start){out.innerHTML="<p>Hãy chọn ngày bắt đầu trước.</p>";return;}
+ var sessions=buildSchedule(start,pattern),rows="";
+ sessions.forEach(function(s,i){
+  rows+="<tr><td>"+s.week+"</td><td>"+(i%3+1)+"</td><td>"+fmtDate(s.date)+"</td><td>"+WEEKS[s.week-1]+"</td><td>☐</td></tr>";
+ });
+ out.innerHTML="<p>Buổi đầu tiên: <strong>"+fmtDate(sessions[0].date)+"</strong> · Buổi cuối tuần 8: <strong>"+fmtDate(sessions[23].date)+"</strong></p>"
+  +"<div class='table-wrap'><table><thead><tr><th>Tuần</th><th>Buổi</th><th>Ngày</th><th>Nội dung</th><th>Xong</th></tr></thead><tbody>"+rows+"</tbody></table></div>";
+});
+document.getElementById("lich-print").addEventListener("click",function(){window.print();});
+</script>
+</main>
+<footer>
+<p><a href="/cong-cu/">Công cụ</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/lien-he/">Liên hệ</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a> · <a href="/tac-gia/">Tác giả</a></p>
+<p>© 2026 Chạy bộ cho người mới bắt đầu.</p>
+</footer>
+</body>
+</html>
